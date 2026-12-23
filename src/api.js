@@ -30,7 +30,7 @@ export async function signup(u) {
   if (error) { alert(error.message); throw error; }
   const { data } = await supabase.auth.getUser();
   await run(supabase.from("profiles").update(details(u)).eq("id", data.user.id));
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: "local" });
 }
 
 export async function login(email, password) {

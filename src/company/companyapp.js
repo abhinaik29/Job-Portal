@@ -57,7 +57,7 @@ export default CompanyModule;
 //     window.location.reload();
 // }
 const logout = async () => {
-    await supabase.auth.signOut();
+    await supabase.auth.signOut({ scope: "local" });
     localStorage.clear();
     window.location.href = "#/login";
     window.location.reload();
